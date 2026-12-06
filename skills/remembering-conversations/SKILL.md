@@ -1,6 +1,6 @@
 ---
 name: remembering-conversations
-description: Recall past OpenCode conversations when the user references previous work, past decisions, or earlier sessions — "how did we handle X", "the conversation about Y", "what did we decide", "we tried this before", "last week we...". Use episodic_search, then episodic_read_window for a bounded window, and episodic_read_session only when the full session is needed.
+description: Recall past OpenCode conversations when the user references previous work, past decisions, or earlier sessions — "how did we handle X", "the conversation about Y", "what did we decide", "we tried this before", "last week we...". Also use it to find, import, resume, or hand off a past session, workspace, or worktree, even when unnamed ("that session", "the workspace I was using"). Use episodic_search, then episodic_read_window for a bounded window, and episodic_read_session only when the full session is needed.
 ---
 
 # Remembering Conversations
@@ -17,6 +17,10 @@ Search proactively when:
 - You're about to propose an approach the user may have already evaluated or rejected
 - A bug or error message feels familiar ("didn't we see this before?")
 - The user asks about their own history: "when did we set up X", "which repo was Y in"
+- You need to locate a past session or its workspace (to import, resume, or hand it
+  off): start with `episodic_search` on the topic. Each hit's directory line is that
+  session's working directory (often a git worktree path), so use it instead of
+  listing worktrees or asking the user to pick
 
 Do NOT search for questions answerable from the current codebase or the current
 conversation — the index is for cross-session recall, not code search.
