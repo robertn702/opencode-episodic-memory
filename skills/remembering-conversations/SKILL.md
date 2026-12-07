@@ -21,8 +21,10 @@ Search proactively when:
   off): start with `episodic_search` on the topic. Each hit's directory line is that
   session's working directory (often a git worktree path). When one hit clearly
   matches, confirm the path exists locally and use it instead of listing worktrees.
-  If it is missing, or several plausible hits point to different directories, ask
-  the user which one they mean
+  A hit with a `source:` may come from another device, where the same path can name
+  a different checkout. If the path is missing, may be another device's checkout,
+  or several plausible hits point to different directories, ask the user which one
+  they mean
 
 Do NOT search for questions answerable from the current codebase or the current
 conversation — the index is for cross-session recall, not code search.
