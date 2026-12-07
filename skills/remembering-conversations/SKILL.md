@@ -19,8 +19,10 @@ Search proactively when:
 - The user asks about their own history: "when did we set up X", "which repo was Y in"
 - You need to locate a past session or its workspace (to import, resume, or hand it
   off): start with `episodic_search` on the topic. Each hit's directory line is that
-  session's working directory (often a git worktree path), so use it instead of
-  listing worktrees or asking the user to pick
+  session's working directory (often a git worktree path). When one hit clearly
+  matches, confirm the path exists locally and use it instead of listing worktrees.
+  If it is missing, or several plausible hits point to different directories, ask
+  the user which one they mean
 
 Do NOT search for questions answerable from the current codebase or the current
 conversation — the index is for cross-session recall, not code search.
