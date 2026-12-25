@@ -88,7 +88,7 @@ cp -r "$(ls -td ~/.cache/opencode/npm/opencode-episodic-memory@latest/*/ | head 
 Then backfill existing history and restart OpenCode:
 
 ```bash
-bunx opencode-episodic-memory@0.4.2 sync
+bunx opencode-episodic-memory@0.5.0 sync
 ```
 
 ## CLI
@@ -97,16 +97,16 @@ The package ships an `opencode-episodic` binary (requires `bun` on PATH).
 Invoke it through the package spec — pin it to match your plugin version:
 
 ```bash
-bunx opencode-episodic-memory@0.4.2 sync [--force]          # index new/changed sessions
-bunx opencode-episodic-memory@0.4.2 search "query"          # semantic (vector) search
-bunx opencode-episodic-memory@0.4.2 search q --text "terms"  # lexical BM25 (all terms AND-matched, token-based)
-bunx opencode-episodic-memory@0.4.2 search q --hybrid       # fuse vector + BM25 (RRF; opt-in)
-bunx opencode-episodic-memory@0.4.2 search q --after 2026-07-01 --limit 5
-bunx opencode-episodic-memory@0.4.2 read <session-id>       # full transcript (live store)
-bunx opencode-episodic-memory@0.4.2 read <id> --indexed     # local indexed excerpts
+bunx opencode-episodic-memory@0.5.0 sync [--force]          # index new/changed sessions
+bunx opencode-episodic-memory@0.5.0 search "query"          # semantic (vector) search
+bunx opencode-episodic-memory@0.5.0 search q --text "terms"  # lexical BM25 (all terms AND-matched, token-based)
+bunx opencode-episodic-memory@0.5.0 search q --hybrid       # fuse vector + BM25 (RRF; opt-in)
+bunx opencode-episodic-memory@0.5.0 search q --after 2026-07-01 --limit 5
+bunx opencode-episodic-memory@0.5.0 read <session-id>       # full transcript (live store)
+bunx opencode-episodic-memory@0.5.0 read <id> --indexed     # local indexed excerpts
 bun run src/cli.ts read <id> --indexed --source laptop     # remote indexed excerpts (development/source checkout)
-bunx opencode-episodic-memory@0.4.2 stats                   # index statistics
-bunx opencode-episodic-memory@0.4.2 doctor                  # diagnose setup
+bunx opencode-episodic-memory@0.5.0 stats                   # index statistics
+bunx opencode-episodic-memory@0.5.0 doctor                  # diagnose setup
 ```
 
 `--after`/`--before` take `YYYY-MM-DD` (midnight UTC). `--after D` is inclusive
