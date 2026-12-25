@@ -46,11 +46,10 @@ npx npm@^11.15.0 trust github opencode-episodic-memory \
 
 Before pushing a release tag, apply these GitHub repository controls:
 
-1. Create the `npm-publish` environment, disable administrator bypass, require
-   the release maintainer's approval, and restrict deployment to selected tags
-   matching `v*`, with no branch rule. This is intentionally a solo-maintainer
-   confirmation gate, so self-approval remains enabled; it is not an independent
-   review control.
+1. Create the `npm-publish` environment, disable administrator bypass, leave
+   required reviewers off (so pushing a `v*` tag publishes directly without a
+   manual approval click), and restrict deployment to selected tags matching
+   `v*`, with no branch rule.
 2. Protect `v*` tag creation, updates, deletion, and non-fast-forward changes.
    Bypass access should be limited to repository administrators who cut releases.
 3. Protect `main` from deletion and force pushes and require changes through a
